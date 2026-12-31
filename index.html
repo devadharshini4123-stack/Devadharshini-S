@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="S. Devadharshini — MBA HR & HR Analytics portfolio." />
+  <title>Devadharshini | HR & HR Analytics Portfolio</title>
+
+  <style>
+    :root{
+      --bg:#07111f;
+      --bg-soft:#0d1a2b;
+      --card:rgba(16,31,50,.72);
+      --card-2:#10233a;
+      --text:#f4f7fb;
+      --muted:#a9b7c8;
+      --line:rgba(255,255,255,.10);
+      --accent:#65d8ff;
+      --accent-2:#8d7cff;
+      --success:#72e2b0;
+      --shadow:0 24px 70px rgba(0,0,0,.30);
+      --radius:22px;
+      --max:1120px;
+    }
+
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{
+      font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+      background:
+        radial-gradient(circle at 15% 10%, rgba(101,216,255,.13), transparent 30%),
+        radial-gradient(circle at 85% 18%, rgba(141,124,255,.14), transparent 28%),
+        var(--bg);
+      color:var(--text);
+      line-height:1.65;
+      overflow-x:hidden;
+    }
+    a{color:inherit;text-decoration:none}
+    .container{width:min(92%,var(--max));margin:auto}
+    .muted{color:var(--muted)}
+
+    /* Navigation */
+    nav{
+      position:fixed;top:0;left:0;right:0;z-index:100;
+      background:rgba(7,17,31,.72);
+      backdrop-filter:blur(18px);
+      border-bottom:1px solid var(--line);
+    }
+    .nav-inner{
+      min-height:72px;display:flex;align-items:center;justify-content:space-between;
+      gap:24px;
+    }
+    .brand{font-weight:800;letter-spacing:.04em}
+    .brand span{color:var(--accent)}
+    .nav-links{display:flex;gap:24px;align-items:center}
+    .nav-links a{font-size:.92rem;color:var(--muted);transition:.25s}
+    .nav-links a:hover{color:var(--text)}
+    .menu-btn{display:none;background:none;border:1px solid var(--line);color:var(--text);padding:8px 10px;border-radius:10px}
+
+    /* Hero */
+    .hero{min-height:100vh;display:grid;place-items:center;padding:120px 0 70px;position:relative}
+    .hero-grid{display:grid;grid-template-columns:1.3fr .7fr;gap:60px;align-items:center}
+    .eyebrow{
+      display:inline-flex;align-items:center;gap:9px;
+      padding:7px 12px;border:1px solid rgba(101,216,255,.25);
+      border-radius:999px;background:rgba(101,216,255,.07);
+      color:var(--accent);font-size:.82rem;font-weight:700;margin-bottom:22px
+    }
+    .dot{width:7px;height:7px;border-radius:50%;background:var(--success);box-shadow:0 0 16px var(--success)}
+    h1{font-size:clamp(3.2rem,7vw,6.3rem);line-height:.95;letter-spacing:-.055em;max-width:800px}
+    .gradient{background:linear-gradient(110deg,var(--text),var(--accent),#b3a9ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .hero-sub{font-size:1.15rem;color:var(--muted);max-width:700px;margin:25px 0 30px}
+    .hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+    .btn{
+      display:inline-flex;align-items:center;justify-content:center;gap:9px;
+      padding:12px 17px;border-radius:12px;border:1px solid var(--line);
+      font-weight:750;font-size:.92rem;transition:.25s;cursor:pointer
+    }
+    .btn-primary{background:var(--text);color:#07111f}
+    .btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(255,255,255,.12)}
+    .btn-ghost{background:rgba(255,255,255,.04);color:var(--text)}
+    .btn-ghost:hover{background:rgba(255,255,255,.08);transform:translateY(-2px)}
+
+    .hero-card{
+      background:linear-gradient(145deg,rgba(101,216,255,.12),rgba(141,124,255,.10));
+      border:1px solid var(--line);border-radius:30px;padding:28px;box-shadow:var(--shadow);
+      position:relative;overflow:hidden
+    }
+    .hero-card:before{
+      content:"";position:absolute;width:190px;height:190px;border-radius:50%;
+      background:rgba(101,216,255,.16);filter:blur(35px);right:-80px;top:-80px
+    }
+    .profile-mark{
+      width:86px;height:86px;border-radius:24px;display:grid;place-items:center;
+      background:linear-gradient(135deg,var(--accent),var(--accent-2));
+      color:#07111f;font-size:1.8rem;font-weight:900;margin-bottom:24px
+    }
+    .stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px}
+    .stat{padding:16px;border:1px solid var(--line);border-radius:16px;background:rgba(0,0,0,.12)}
+    .stat strong{display:block;font-size:1.45rem}
+    .stat span{font-size:.78rem;color:var(--muted)}
+
+    /* Sections */
+    section{padding:105px 0}
+    .section-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:38px}
+    .kicker{color:var(--accent);font-size:.76rem;font-weight:850;letter-spacing:.14em;text-transform:uppercase}
+    h2{font-size:clamp(2rem,4vw,3.3rem);line-height:1.05;letter-spacing:-.04em;margin-top:8px}
+    .section-intro{max-width:540px;color:var(--muted);font-size:.96rem}
+
+    .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+    .card{
+      background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+      padding:27px;box-shadow:0 14px 45px rgba(0,0,0,.12)
+    }
+    .card h3{font-size:1.12rem;margin-bottom:12px}
+    .card p{color:var(--muted)}
+    .highlight{
+      display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px
+    }
+    .mini{
+      padding:18px;border:1px solid var(--line);border-radius:17px;background:rgba(255,255,255,.025)
+    }
+    .mini b{font-size:1.4rem;display:block}
+    .mini span{font-size:.78rem;color:var(--muted)}
+
+    /* Timeline */
+    .timeline{position:relative;margin-top:15px}
+    .timeline:before{content:"";position:absolute;left:8px;top:8px;bottom:8px;width:1px;background:var(--line)}
+    .timeline-item{position:relative;padding-left:38px;margin-bottom:24px}
+    .timeline-item:before{
+      content:"";position:absolute;left:2px;top:9px;width:13px;height:13px;border-radius:50%;
+      background:var(--accent);box-shadow:0 0 0 5px rgba(101,216,255,.08)
+    }
+    .date{font-size:.76rem;color:var(--accent);font-weight:800;text-transform:uppercase;letter-spacing:.08em}
+    .timeline h3{margin:5px 0 7px}
+    .timeline p{color:var(--muted);font-size:.92rem}
+
+    /* Skills */
+    .skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .skill-card{padding:24px;border:1px solid var(--line);border-radius:20px;background:var(--card)}
+    .skill-icon{font-size:1.4rem;margin-bottom:15px}
+    .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+    .tag{font-size:.76rem;color:#dbe8f5;border:1px solid var(--line);background:rgba(255,255,255,.04);padding:7px 9px;border-radius:999px}
+
+    /* Project */
+    .project{display:grid;grid-template-columns:.85fr 1.15fr;gap:0;border:1px solid var(--line);border-radius:28px;overflow:hidden;background:var(--card)}
+    .project-visual{
+      min-height:350px;padding:34px;display:flex;align-items:end;
+      background:
+        linear-gradient(135deg,rgba(101,216,255,.18),rgba(141,124,255,.13)),
+        radial-gradient(circle at 80% 20%,rgba(255,255,255,.15),transparent 22%)
+    }
+    .project-number{font-size:7rem;font-weight:900;line-height:.8;opacity:.12}
+    .project-content{padding:36px}
+    .project-content h3{font-size:1.65rem;line-height:1.15;margin:8px 0 15px}
+    .project-content p{color:var(--muted)}
+    .project-points{margin:22px 0 0;padding-left:18px;color:#d8e2ed}
+    .project-points li{margin:8px 0}
+
+    /* Contact */
+    .contact{display:grid;grid-template-columns:1fr .8fr;gap:18px}
+    .contact-card{padding:32px;border:1px solid var(--line);border-radius:24px;background:var(--card)}
+    .contact-links{display:grid;gap:10px;margin-top:20px}
+    .contact-link{padding:13px 15px;border:1px solid var(--line);border-radius:13px;color:#dce7f2;word-break:break-word}
+    .contact-link:hover{border-color:rgba(101,216,255,.4);background:rgba(101,216,255,.05)}
+    .quote{font-size:1.35rem;line-height:1.35;font-weight:700}
+    footer{padding:30px 0 45px;border-top:1px solid var(--line);color:var(--muted);font-size:.82rem}
+    .footer-inner{display:flex;justify-content:space-between;gap:20px}
+
+    /* Reveal */
+    .reveal{opacity:0;transform:translateY(20px);transition:opacity .7s ease,transform .7s ease}
+    .reveal.show{opacity:1;transform:none}
+
+    @media(max-width:850px){
+      .nav-links{display:none;position:absolute;top:72px;left:0;right:0;padding:18px;background:rgba(7,17,31,.97);border-bottom:1px solid var(--line);flex-direction:column}
+      .nav-links.open{display:flex}
+      .menu-btn{display:block}
+      .hero-grid,.about-grid,.project,.contact{grid-template-columns:1fr}
+      .hero{padding-top:105px}
+      .skills-grid{grid-template-columns:1fr 1fr}
+      .hero-card{max-width:600px}
+    }
+    @media(max-width:560px){
+      section{padding:75px 0}
+      .skills-grid,.highlight{grid-template-columns:1fr}
+      h1{font-size:3.4rem}
+      .project-visual{min-height:210px}
+      .footer-inner{flex-direction:column}
+    }
+  </style>
+</head>
+
+<body>
+  <nav>
+    <div class="container nav-inner">
+      <a class="brand" href="#home">DEVADHARSHINI<span>.</span></a>
+      <button class="menu-btn" aria-label="Open menu" onclick="toggleMenu()">☰</button>
+      <div class="nav-links" id="navLinks">
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Project</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <main id="home">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="reveal">
+          <div class="eyebrow"><span class="dot"></span> Open to HR & HR Analytics opportunities</div>
+          <h1>People.<br><span class="gradient">Data.</span><br>Business.</h1>
+          <p class="hero-sub">
+            I’m <strong>S. Devadharshini</strong>, an MBA (General) graduate focused on HR and HR Analytics,
+            combining people-focused HR operations with data and business thinking.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#projects">View my work ↗</a>
+            <a class="btn btn-ghost" href="#contact">Let's connect</a>
+          </div>
+        </div>
+
+        <aside class="hero-card reveal">
+          <div class="profile-mark">SD</div>
+          <p class="kicker">HR × Analytics</p>
+          <h3 style="font-size:1.55rem;margin:8px 0 8px">Turning employee information into useful decisions.</h3>
+          <p class="muted">
+            HR operations, recruitment support, employee coordination, reporting and data visualization —
+            with a growing technical toolkit.
+          </p>
+          <div class="stat-grid">
+            <div class="stat"><strong>78</strong><span>onboarding cases supported</span></div>
+            <div class="stat"><strong>205</strong><span>employee records maintained</span></div>
+            <div class="stat"><strong>12</strong><span>departments coordinated</span></div>
+            <div class="stat"><strong>2026</strong><span>MBA completion year</span></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <p class="kicker">01 — About</p>
+            <h2>A people-first<br>analytical mindset.</h2>
+          </div>
+          <p class="section-intro">
+            My goal is to bridge HR and analytics so that people decisions are not based only on assumptions,
+            but also on clear, organized and meaningful data.
+          </p>
+        </div>
+
+        <div class="about-grid">
+          <div class="card reveal">
+            <h3>Who I am</h3>
+            <p>
+              MBA (General) graduate with an HR focus and practical exposure to recruitment support,
+              onboarding, HR documentation, attendance tracking, employee relations and day-to-day HR operations.
+              I also have working knowledge of Excel, Data Analytics, Power BI, Python and R Programming.
+            </p>
+            <div class="highlight">
+              <div class="mini"><b>HR</b><span>Operations & people support</span></div>
+              <div class="mini"><b>BI</b><span>Reporting & visualization</span></div>
+              <div class="mini"><b>Data</b><span>Cleaning & analysis</span></div>
+            </div>
+          </div>
+
+          <div class="card reveal">
+            <h3>What I bring</h3>
+            <p>
+              Communication, teamwork, problem solving, time management and organizational skills —
+              paired with a curiosity for data-driven HR. I enjoy coordinating across teams,
+              keeping information organized and finding practical ways to improve processes.
+            </p>
+            <div class="tags">
+              <span class="tag">HR Operations</span><span class="tag">Recruitment</span>
+              <span class="tag">Employee Relations</span><span class="tag">HR Reporting</span>
+              <span class="tag">Data Visualization</span><span class="tag">Power BI</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <p class="kicker">02 — Experience</p>
+            <h2>Learning by<br>doing the work.</h2>
+          </div>
+          <p class="section-intro">Practical exposure across HR administration, employee coordination and business operations.</p>
+        </div>
+
+        <div class="timeline">
+          <div class="timeline-item reveal">
+            <span class="date">June 2025 — July 2025</span>
+            <h3>HR Intern · Radisson Blu, Coimbatore</h3>
+            <p>
+              Supported employee onboarding and joining formalities for 78 employees, maintained 205 employee
+              records and HR documents, monitored attendance across 12 departments, addressed employee queries,
+              and coordinated daily HR administration.
+            </p>
+          </div>
+
+          <div class="timeline-item reveal">
+            <span class="date">2024 — 2026</span>
+            <h3>MBA (General) · Alagappa Institute of Management</h3>
+            <p>
+              Built an academic foundation in management with an HR-oriented career direction, complemented
+              by an increasing interest in analytics and business intelligence.
+            </p>
+          </div>
+
+          <div class="timeline-item reveal">
+            <span class="date">2021 — 2024</span>
+            <h3>B.Com · Alagappa Government Arts College</h3>
+            <p>Graduated with 74%, developing a foundation in commerce and business concepts.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <p class="kicker">03 — Skills</p>
+            <h2>My toolkit.</h2>
+          </div>
+          <p class="section-intro">A mix of HR capability, analytics tools and professional strengths.</p>
+        </div>
+
+        <div class="skills-grid">
+          <div class="skill-card reveal">
+            <div class="skill-icon">◎</div>
+            <h3>Human Resources</h3>
+            <div class="tags">
+              <span class="tag">Recruitment & Selection</span><span class="tag">Onboarding</span>
+              <span class="tag">HR Operations</span><span class="tag">Employee Relations</span>
+              <span class="tag">HR Documentation</span><span class="tag">Attendance Management</span>
+              <span class="tag">Employee Records</span>
+            </div>
+          </div>
+
+          <div class="skill-card reveal">
+            <div class="skill-icon">⌁</div>
+            <h3>Analytics & Technology</h3>
+            <div class="tags">
+              <span class="tag">Microsoft Excel</span><span class="tag">Data Analytics</span>
+              <span class="tag">Data Visualization</span><span class="tag">Data Cleaning</span>
+              <span class="tag">Power BI</span><span class="tag">Python</span>
+              <span class="tag">R Programming</span><span class="tag">HR Reporting</span>
+            </div>
+          </div>
+
+          <div class="skill-card reveal">
+            <div class="skill-icon">✦</div>
+            <h3>Professional</h3>
+            <div class="tags">
+              <span class="tag">Communication</span><span class="tag">Teamwork</span>
+              <span class="tag">Problem Solving</span><span class="tag">Time Management</span>
+              <span class="tag">Organization</span><span class="tag">Employee Coordination</span>
+              <span class="tag">Customer Handling</span><span class="tag">Business Operations</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <p class="kicker">04 — Featured project</p>
+            <h2>Where HR meets<br>research.</h2>
+          </div>
+          <p class="section-intro">A research project focused on leadership development and managerial succession in hospitality.</p>
+        </div>
+
+        <article class="project reveal">
+          <div class="project-visual">
+            <div>
+              <p class="kicker">Academic Research</p>
+              <div class="project-number">01</div>
+            </div>
+          </div>
+          <div class="project-content">
+            <p class="kicker">HR Development · Succession Planning</p>
+            <h3>A Study on the Effectiveness of Cross-Functional Leadership Development Programs on Managerial Succession in the Hotel Industry</h3>
+            <p>
+              Research conducted around leadership development and succession planning practices at
+              Radisson Blu, Coimbatore.
+            </p>
+            <ul class="project-points">
+              <li>Researched leadership development and succession planning practices.</li>
+              <li>Collected and analyzed employee feedback to evaluate leadership development practices.</li>
+              <li>Analyzed findings and prepared recommendations related to managerial succession.</li>
+              <li>Developed practical understanding of leadership development and HR development practices.</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <p class="kicker">05 — Contact</p>
+            <h2>Let's build something<br>useful together.</h2>
+          </div>
+          <p class="section-intro">Interested in HR, HR Operations, Recruitment or HR Analytics opportunities.</p>
+        </div>
+
+        <div class="contact">
+          <div class="contact-card reveal">
+            <p class="quote">“Good HR understands people. Great HR learns from the data too.”</p>
+            <p class="muted" style="margin-top:18px">
+              I’m open to opportunities where I can apply my HR foundation while continuing to grow in
+              analytics, reporting and business decision-making.
+            </p>
+          </div>
+
+          <div class="contact-card reveal">
+            <p class="kicker">Reach me</p>
+            <div class="contact-links">
+              <a class="contact-link" href="mailto:devadharshini4123@gmail.com">✉ devadharshini4123@gmail.com</a>
+              <a class="contact-link" href="tel:+919344841176">☎ +91 93448 41176</a>
+              <a class="contact-link" href="https://www.linkedin.com/in/devadharshinimba-hr" target="_blank" rel="noopener">in LinkedIn Profile ↗</a>
+              <div class="contact-link">⌖ Karaikudi, Tamil Nadu, India</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>© <span id="year"></span> S. Devadharshini</span>
+      <span>MBA (General) · HR · HR Analytics</span>
+    </div>
+  </footer>
+
+  <script>
+    function toggleMenu(){
+      document.getElementById('navLinks').classList.toggle('open');
+    }
+
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      link.addEventListener('click', () => document.getElementById('navLinks').classList.remove('open'));
+    });
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting) entry.target.classList.add('show');
+      });
+    }, {threshold:0.12});
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
